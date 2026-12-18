@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agency reporting gaps · Arrest Atlas</title><link rel="stylesheet" href="style.css">
+<style>
+main{max-width:820px}input{display:block;width:100%;padding:12px;font:inherit;font-size:16px;background:white;border:1px solid #c8d4d4;border-radius:7px;margin-top:6px}
+#result{background:white;padding:24px;border-radius:12px;border-top:4px solid #12665e}
+#amount{font:normal 36px Georgia;color:#12665e}label{min-width:0}small{overflow-wrap:anywhere}
+</style></head>
+<body><header><div><b>Arrest Atlas</b><a href="https://github.com/s-vishnoi/agency-missingness">Source code ↗</a></div></header>
+<main><div class="kicker">AGENCY REPORTING &nbsp; / &nbsp; 1980–2005</div>
+<h1>How much reporting might be missing?</h1>
+<p>Each expected record represents one offense category in one month. A gap can reflect zero activity, a combined submission or a missing report. The percentage cannot tell us how many arrests went unrecorded.</p>
+<form class="controls"><label>Agency name or ORI<input id="query" value="AK00101" minlength="2" maxlength="80" required></label><button>Find agency</button></form>
+<div class="controls"><label>Agency<select id="agency"></select></label><label>Year<select id="year"></select></label></div>
+<section id="result" aria-live="polite"><div id="amount"></div><p id="detail"></p><small id="meta"></small></section>
+<p>The notebook uses agency-specific offense lists and adjusts for December submissions that look like annual reports. These estimates have no posterior intervals. Agency labels may vary over time. Verify the ORI.</p>
+</main><script src="agency.js"></script></body></html>
