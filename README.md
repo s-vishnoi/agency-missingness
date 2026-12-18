@@ -1,6 +1,30 @@
-# Arrest Atlas | Measuring gaps in U.S. arrest reporting
+# Arrest Atlas | Estimated missing arrests by city
 
-[**Explore the live lookup ↗**](https://s-vishnoi.github.io/agency-missingness/) · [Model](#how-the-model-works) · [Architecture](#architecture) · [Run locally](#run-locally)
+[**Explore 318 metro areas, 1980–2020 ↗**](https://s-vishnoi.github.io/agency-missingness/) · [Agency record lookup ↗](https://s-vishnoi.github.io/agency-missingness/agency.html)
+
+How much could incomplete reporting change a city's annual arrest count? The interactive chart serves **12,269 metro-year results** from the Arrest Atlas Gamma–Poisson model. **9,652 metro-years** include gaps eligible for estimation. City names refer to historical metro areas.
+
+[![Austin–San Marcos estimated missing arrests, 1980–2020](metro-preview.png)](https://s-vishnoi.github.io/agency-missingness/)
+
+**Austin–San Marcos, 2020.** Agencies recorded 34,588 arrests. The model estimates another **135 arrests** across 25 missing agency-months, with a 95% predictive interval of 109–162. Another 38 agency-months had too little reporting to model.
+
+## Method
+
+Arrest Atlas counts a month as reported when it contains an in-scope record. For agencies reporting 6–11 months, the model assumes a constant monthly Poisson rate with a Gamma(0.5, 0.5) prior. Given S recorded arrests in n months, the posterior has shape S + 0.5 and rate n + 0.5. The model draws missing arrests from a Poisson distribution with mean (12 − n) × λ and aggregates 2,000 draws by metro-year.
+
+The [export](export_metros.py) reads the existing all-offense panel and subtracts the fixed recorded count from each predictive quantile. It preserves the original simulations. [GitHub Pages](build_pages.py) serves the chart without running a model server.
+
+- Agencies with 1–5 reported months contribute recorded arrests only. Entirely absent agencies are excluded.
+- A zero means the modeled addition is zero. Gray marks indicate unavailable estimates. Changes in agency participation can drive year-to-year changes.
+- **Validation limit.** The nominal 95% intervals covered 38.8% of 11,806 held-out aggregate totals. These experimental intervals substantially understate uncertainty.
+
+Run `python3 build_pages.py && python3 -m http.server 8080 --directory public` to preview the site. The bundled metro data requires no external research files.
+
+---
+
+## Separate agency diagnostic | 1980–2005
+
+The [agency tool](https://s-vishnoi.github.io/agency-missingness/agency.html) measures missing offense-month records using the earlier V3 method. The figures below refer only to that diagnostic.
 
 [![API integration tests](https://github.com/s-vishnoi/agency-missingness/actions/workflows/agency.yml/badge.svg)](https://github.com/s-vishnoi/agency-missingness/actions/workflows/agency.yml)
 [![GitHub Pages](https://github.com/s-vishnoi/agency-missingness/actions/workflows/pages.yml/badge.svg)](https://github.com/s-vishnoi/agency-missingness/actions/workflows/pages.yml)
@@ -82,7 +106,7 @@ docker compose up --build -d
 curl http://localhost:8000/api/missingness/AK00101/1980
 ```
 
-Open the [local lookup](http://localhost:8000/agency.html) or [interactive API docs](http://localhost:8000/docs). Run `docker compose down` to stop the stack. The PostgreSQL volume persists.
+Open the [local metro chart](http://localhost:8000/) or the [local agency lookup](http://localhost:8000/agency.html) or [interactive API docs](http://localhost:8000/docs). Run `docker compose down` to stop the stack. The PostgreSQL volume persists.
 
 ### Reproduce the coverage totals
 

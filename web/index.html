@@ -1,1 +1,27 @@
-<meta http-equiv="refresh" content="0;url=agency.html">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Missing arrests by metro · Arrest Atlas</title>
+<link rel="stylesheet" href="style.css">
+<style>
+main{max-width:1080px;padding-top:24px}.controls{margin:15px 0}.controls label:first-child{flex:4;min-width:0}
+#plot svg{display:block;width:100%;cursor:crosshair}#plot{min-height:0}
+.legend span:first-child:before{border-top:9px solid #12665e}.legend span:nth-child(2):before{border-top:3px solid #d16b30}
+.legend span:nth-child(3):before{border-top:9px solid #d7dfe1}
+#number{font:42px Georgia;color:#07665d}aside p{margin:4px 0 12px;font-size:14px}
+aside strong{display:block;font-size:19px}#notes{font-size:14px;margin-top:14px}
+#plot text{font:12px system-ui;fill:#47606b}#plot .selected{fill:#a34612;font-weight:bold}
+@media(max-width:800px){.chart,aside{padding:14px}.controls{display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:8px}select{padding:0 6px}h1{font-size:34px}}
+</style></head>
+<body><header><div><b>Arrest Atlas</b><a href="https://github.com/s-vishnoi/agency-missingness#method">Method ↗</a></div></header>
+<main><div class="kicker">1980–2020 &nbsp; / &nbsp; 318 HISTORICAL METRO AREAS</div>
+<h1>How many arrests might be missing?</h1>
+<p>Explore the estimated number of arrests in months without reports. Each city represents its historical metro area.</p>
+<div class="controls"><label>City or metro area<select id="city"></select></label><label>Year<select id="year"></select></label></div>
+<article><div class="chart"><h2>Estimated missing arrests</h2>
+<div class="legend"><span>Posterior median</span><span>95% predictive interval</span><span>No estimate</span></div>
+<div id="plot"></div><small>Select a year on the chart or use the year menu. A gray mark means the model could not estimate the gap.</small>
+</div><aside aria-live="polite"><div class="kicker" id="date"></div><div id="number"></div><div id="stats"></div></aside></article>
+<p id="notes">The Gamma–Poisson model estimates gaps for agencies with 6–11 reported months. Agencies with 1–5 months contribute recorded arrests only. Entirely absent agencies are excluded. A gap may reflect zero activity or a combined report.</p>
+<p id="confidence">Research estimates. The 95% intervals covered 38.8% of held-out metro totals. Treat the intervals as experimental.</p>
+<a href="agency.html">Separate agency record lookup, 1980–2005 ↗</a></main>
+<script src="metro.js"></script></body></html>
