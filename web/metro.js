@@ -5,6 +5,7 @@ const format = x => x.toLocaleString('en-US');
 const years = Array.from({length:41}, (_,i) => i+1980);
 let metros;
 function render() {
+  el("scenarios").href = "trends.html?msa=" + city.value + "&year=" + year.value;
   const series = metros[city.value].years;
   document.querySelector("h2").textContent = metros[city.value].name + " · Estimated missing arrests";
   const r = series[year.value];

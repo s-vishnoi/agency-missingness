@@ -28,5 +28,5 @@ for asset in ["agency.js", "style.css"]:
     shutil.copy(Path("web") / asset, out)
 html = Path("web/agency.html").read_text().replace("<body>", '<body data-static="true">')
 (out / "agency.html").write_text(html)
-for asset in ["index.html", "metro.js", "metros.json"]:
+for asset in ["index.html", "metro.js", "metros.json", "trends.html"]:
     shutil.copy(Path("web") / asset, out)

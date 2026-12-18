@@ -8,6 +8,10 @@ How much could incomplete reporting change a city's annual arrest count? The int
 
 **Austin–San Marcos, 2020.** Agencies recorded 34,588 arrests. The model estimates another **135 arrests** across 25 missing agency-months, with a 95% predictive interval of 109–162. Another 38 agency-months had too little reporting to model.
 
+## Reporting scenarios
+
+[Compare four reporting scenarios](https://s-vishnoi.github.io/agency-missingness/trends.html) for annual totals and year-to-year changes. The checked series restores Philadelphia Police to MSA 6160. The teal band applies only to seasonal annualization. Gold spans four assumptions about missing reports. The original explorer below uses the earlier mapping and Gamma–Poisson model.
+
 ## Method
 
 Arrest Atlas counts a month as reported when it contains an in-scope record. For agencies reporting 6–11 months, the model assumes a constant monthly Poisson rate with a Gamma(0.5, 0.5) prior. Given S recorded arrests in n months, the posterior has shape S + 0.5 and rate n + 0.5. The model draws missing arrests from a Poisson distribution with mean (12 − n) × λ and aggregates 2,000 draws by metro-year.
